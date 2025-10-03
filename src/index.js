@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -11,7 +10,22 @@ root.render(
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+// Reveal-on-scroll initializer (runs immediately and on load)
+function initReveal(){
+  if (typeof window === 'undefined') return;
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('is-revealed');
+        obs.unobserve(e.target);
+      }
+    })
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal-on-scroll').forEach(el=>obs.observe(el));
+}
+
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  setTimeout(initReveal, 10);
+} else {
+  window.addEventListener('DOMContentLoaded', initReveal);
+}
